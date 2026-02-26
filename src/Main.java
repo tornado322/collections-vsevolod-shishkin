@@ -5,12 +5,12 @@ public class Main {
         List<Object> firstTaskList = List.of(0, 3, 345, 0, 5, 4, 5, 345, 72);
         System.out.println(getUniqueElements(firstTaskList));
 
-        /*List<Integer> arraylist = new ArrayList<>();
+        List<Integer> arraylist = new ArrayList<>();
         List<Integer> linkedList = new LinkedList<>();
         addMillionElements(linkedList);
         getRandomItemByIndexManyTimes(linkedList);
         addMillionElements(arraylist);
-        getRandomItemByIndexManyTimes(arraylist);*/
+        getRandomItemByIndexManyTimes(arraylist);
 
         List<Integer> list1 = List.of(1, 2, 3, 4);
         List<Integer> list2 = List.of(3, 4, 5, 6);
@@ -79,21 +79,25 @@ public class Main {
     }
 
     public static void addMillionElements(List<Integer> list) {
+        long currentTime = System.currentTimeMillis();
         for (int i = 0; i < 1_000_000; i++) {
             list.add(i);
         }
+        System.out.println("Добавление элементов в " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - currentTime) / 1000) + "c");
     }
 
     public static void getRandomItemByIndexManyTimes(List<Integer> list) {
+        long currentTime = System.currentTimeMillis();
         for (int i = 0; i < 100_000; i++) {
             int randIndex = (int)(Math.random() * list.size());
             list.get(randIndex);
         }
+        System.out.println("Получение элементов из " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - currentTime) / 1000) + "c");
         /*
-        добавление элементов в LinkedList 0c
-        получение элементов в LinkedList 43c
-        добавление элементов в ArrayList 0c
-        получение элементов в ArrayList 0c
+        Добавление элементов в class java.util.LinkedList заняло 0.011c
+        Получение элементов из class java.util.LinkedList заняло 43.355c
+        Добавление элементов в class java.util.ArrayList заняло 0.063c
+        Получение элементов из class java.util.ArrayList заняло 0.005c
 
         Получение элементов по индексу в LinkedList занимает значительно больше времени,
         потому что лист устроен таким образом,
@@ -101,6 +105,10 @@ public class Main {
         Это значит, что для получения элемента с конкретным индексом необходимо итерироваться по всему
         листу, пока не будет достигнут нужный индекс. Таким образом, сложность алгоритма получения элемента
         по индексу в LinkedList это O(n), в то время как для ArrayList сложность этой операции равняется O(1), так как
-        значение можно получить по сдвигу, потому что известен адрес массива, размер ячейки и номер элемента.*/
+        значение можно получить по сдвигу, потому что известен адрес массива, размер ячейки и номер элемента.
+
+        Добавление элементов в ArrayList занимает больше времени, чем в LinkedList, потому что при расширении массива нужно
+        создавать новый и перезаписывать в него элементы, хотя этих операций не так много, потому что размер увеличивается с запасом (в полтора раза).
+        В то же время в LinkedList просто создаётся нода для нового элемента.*/
     }
 }

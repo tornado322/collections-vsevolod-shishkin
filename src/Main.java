@@ -79,20 +79,20 @@ public class Main {
     }
 
     public static void addMillionElements(List<Integer> list) {
-        long currentTime = System.currentTimeMillis();
+        long startTime = System.currentTimeMillis();
         for (int i = 0; i < 1_000_000; i++) {
             list.add(i);
         }
-        System.out.println("Добавление элементов в " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - currentTime) / 1000) + "c");
+        System.out.println("Добавление элементов в " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - startTime) / 1000) + "c");
     }
 
     public static void getRandomItemByIndexManyTimes(List<Integer> list) {
-        long currentTime = System.currentTimeMillis();
+        long startTime = System.currentTimeMillis();
         for (int i = 0; i < 100_000; i++) {
             int randIndex = (int)(Math.random() * list.size());
             list.get(randIndex);
         }
-        System.out.println("Получение элементов из " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - currentTime) / 1000) + "c");
+        System.out.println("Получение элементов из " + list.getClass() + " заняло " + ((double)(System.currentTimeMillis() - startTime) / 1000) + "c");
         /*
         Добавление элементов в class java.util.LinkedList заняло 0.011c
         Получение элементов из class java.util.LinkedList заняло 43.355c
